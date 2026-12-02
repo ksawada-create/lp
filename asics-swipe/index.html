@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="ja">
-<head>
+<html lang="ja"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>スワイプLP | テニス365</title>
+<title>アシックスジュニアテニスアカデミー</title>
 <!--
 =====================================================================
   スワイプLP（テニス365）
@@ -257,13 +256,14 @@
 <script type="application/json" id="slp-data">
 {
   "settings": {
-    "brand": "アシックスジュニアテニスアカデミー",
+    "brand": "tennis365",
     "direction": "vertical",
     "accent": "#BED8F0",
     "cta_text": "",
     "cta_url": "",
     "ga_id": "G-asics",
-    "campaign": "asics_swipe"
+    "campaign": "asics_swipe",
+    "page_title": "アシックスジュニアテニスアカデミー"
   },
   "slides": [
     {
@@ -271,7 +271,7 @@
       "media": "https://ksawada-create.github.io/lp/asics-academy/videos/nara-voice.mp4",
       "label": "",
       "number": "",
-      "title": "速く走るためのステップではなく、\n\n",
+      "title": "「速く走るためのステップではなく、\n次のボールを打つためのステップ」\nを支えるのは、アシックスのシューズ。\n\n\n",
       "text": "",
       "cards": "",
       "steps": "",
@@ -279,16 +279,25 @@
       "notes": "",
       "note": "",
       "buttons": "",
-      "cta_text": "開催レポートはこちら",
+      "cta_text": "アシックスジュニアテニスアカデミー\n開催レポートはこちら\n",
       "shade": 0,
-      "cta_url": "https://event.tennis365.net/asicstennis"
+      "cta_url": "https://event.tennis365.net/asicstennis",
+      "fs": {
+        "text": {
+          "size": 120
+        },
+        "title": {
+          "size": 55,
+          "color": "#ffffff"
+        }
+      }
     },
     {
       "name": "02",
       "media": "https://ksawada-create.github.io/lp/asics-academy/videos/junior-voice.mp4",
       "label": "",
       "number": "",
-      "title": "次のボールを打つためのステップ。\n\n\n",
+      "title": "内島萌夏選手・柴原瑛菜選手・ゼイネップ・ソンメズ選手とのラリーで、実戦へ。\n\n\n\n",
       "text": "",
       "cards": "",
       "steps": "",
@@ -297,15 +306,20 @@
       "note": "",
       "buttons": "",
       "cta_url": "https://event.tennis365.net/asicstennis",
-      "cta_text": "開催レポートはこちら",
-      "shade": 0
+      "cta_text": "アシックスジュニアテニスアカデミー\n開催レポートはこちら",
+      "shade": 0,
+      "fs": {
+        "title": {
+          "size": 90
+        }
+      }
     },
     {
       "name": "03",
       "media": "https://ksawada-create.github.io/lp/asics-academy/videos/shoes-4.mp4",
       "label": "",
       "number": "",
-      "title": "アシックスジュニアテニス\nアカデミー\n\n",
+      "title": "「自分のプレースタイルにあわせて、ネットへのダッシュならSPEED、左右の安定感ならSTABILITYを選ぶことがポイント」\n\n",
       "text": "",
       "cards": "",
       "steps": "",
@@ -314,8 +328,13 @@
       "note": "",
       "buttons": "",
       "shade": 0,
-      "cta_text": "開催レポートはこちら",
-      "cta_url": "https://event.tennis365.net/asicstennis"
+      "cta_text": "アシックスジュニアテニスアカデミー\n開催レポートはこちら",
+      "cta_url": "https://event.tennis365.net/asicstennis",
+      "fs": {
+        "title": {
+          "size": 85
+        }
+      }
     }
   ]
 }
@@ -328,12 +347,12 @@
     <div class="slp-head"><span id="brand"></span><span class="count" id="count"></span></div>
   </div>
   <button type="button" class="snd" id="snd" aria-label="音声のオン・オフ"><svg id="sndIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg><span id="sndTxt">音声オン</span></button>
-  <div class="hint" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg><span id="hintTxt">SWIPE UP</span></div>
+  <div class="hint" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg><span id="hintTxt">SWIPE UP</span></div>
   <div class="slp-cta hide" id="cta"></div>
 </div>
 <div class="slp-nav" id="pcnav">
-  <button type="button" id="prevBtn" aria-label="前へ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 15l6-6 6 6"/></svg></button>
-  <button type="button" id="nextBtn" aria-label="次へ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></button>
+  <button type="button" id="prevBtn" aria-label="前へ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 15l6-6 6 6"></path></svg></button>
+  <button type="button" id="nextBtn" aria-label="次へ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"></path></svg></button>
 </div>
 <div class="slp-debug" id="debug"></div>
 <div class="slp-error" id="err"></div>
@@ -1042,6 +1061,4 @@
     }
   }
 })();
-</script>
-</body>
-</html>
+</script></body></html>
