@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="ja"><head>
+<html lang="ja">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>アシックスジュニアテニスアカデミー</title>
@@ -135,7 +136,38 @@
   .slp-error{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:24px;background:#300;color:#fff;font-size:14px;line-height:1.8;white-space:pre-wrap}
 
   @media (max-height:640px){ h1{font-size:29px} h2{font-size:23px} .lead{font-size:13.5px;margin-top:10px} .steps{gap:8px;margin-top:12px} .step{padding:9px 12px} }
-  @media (prefers-reduced-motion:reduce){ .slp-track,.body>*{transition:none} .hint svg{animation:none} }
+  /* ボタンの動き */
+  .btn.an-pulse{animation:slppulse 1.6s ease-in-out infinite}
+  @keyframes slppulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+  .btn.an-bounce{animation:slpbounce 2.2s ease infinite}
+  @keyframes slpbounce{0%,20%,50%,80%,100%{transform:translateY(0)}40%{transform:translateY(-9px)}60%{transform:translateY(-4px)}}
+  .btn.an-glow{animation:slpglow 1.8s ease-out infinite}
+  @keyframes slpglow{0%{box-shadow:0 0 0 0 var(--btn-glow, var(--accent-glow))}100%{box-shadow:0 0 0 16px rgba(0,0,0,0)}}
+  .btn.an-shine{position:relative;overflow:hidden}
+  .btn.an-shine::after{content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.6),rgba(255,255,255,0));transform:skewX(-20deg);animation:slpshine 2.8s ease-in-out infinite}
+  @keyframes slpshine{0%,55%{left:-60%}100%{left:130%}}
+  .btn.an-shake{animation:slpshake 3s ease infinite}
+  @keyframes slpshake{0%,88%,100%{transform:rotate(0)}90%{transform:rotate(-2.5deg)}92%{transform:rotate(2.5deg)}94%{transform:rotate(-1.5deg)}96%{transform:rotate(1.5deg)}}
+
+  /* 重ねる画像（○秒後に表示・リンク付き） */
+  .ov{position:absolute;z-index:3;transition:transform .55s cubic-bezier(.22,.8,.24,1);pointer-events:none}
+  .ov .ovi{transform:translate(-50%,-50%)}
+  .ov a,.ov span.ovw{display:block;pointer-events:auto}
+  .ov img{display:block;width:100%;height:auto;opacity:0;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
+  .ov.show img{animation:ovfade .6s ease forwards}
+  .ov.an-up.show img{animation:ovup .7s cubic-bezier(.22,.8,.24,1) forwards}
+  .ov.an-zoom.show img{animation:ovzoom .6s cubic-bezier(.22,.8,.24,1) forwards}
+  .ov.an-pop.show img{animation:ovpop .55s cubic-bezier(.34,1.56,.64,1) forwards}
+  .ov.an-side.show img{animation:ovside .7s cubic-bezier(.22,.8,.24,1) forwards}
+  @keyframes ovfade{to{opacity:1}}
+  @keyframes ovup{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @keyframes ovzoom{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+  @keyframes ovpop{0%{opacity:0;transform:scale(.2)}100%{opacity:1;transform:none}}
+  @keyframes ovside{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+  .ov.float.show .ovi{animation:ovfloat 3.2s ease-in-out .7s infinite}
+  @keyframes ovfloat{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 8px))}}
+
+  @media (prefers-reduced-motion:reduce){ .slp-track,.body>*{transition:none} .hint svg{animation:none} .btn[class*="an-"],.btn.an-shine::after{animation:none} }
 
   /* ===== 編集画面 ===== */
   body.edit{--off:420px}
@@ -218,6 +250,10 @@
   .ed .ts button{border:0;background:none;color:#999;font-size:14px;padding:0}
   .ed .vr{display:flex;gap:8px;align-items:center;font-size:11.5px;font-weight:700;color:#444}
   .ed .vr input{width:70px;margin:0}
+  .ed .cc{display:flex;gap:8px;align-items:center;font-size:11.5px;font-weight:700;color:#444;flex-wrap:wrap}
+  .ed .cc input[type=color]{width:34px;height:28px;padding:1px;margin:0;cursor:pointer}
+  .ed .cc button{border:1px solid #ccc;background:#fff;border-radius:6px;padding:3px 8px;font-size:11px}
+  .ed .cc select{width:auto;margin:0}
   .ed .imp{display:block;width:100%;margin-top:8px;border:1px solid #c9b34a;background:#fff;border-radius:6px;padding:7px;font-size:12px;font-weight:700;color:#333}
   @media (max-width:820px){
     body.edit{--off:0px}
@@ -347,12 +383,12 @@
     <div class="slp-head"><span id="brand"></span><span class="count" id="count"></span></div>
   </div>
   <button type="button" class="snd" id="snd" aria-label="音声のオン・オフ"><svg id="sndIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg><span id="sndTxt">音声オン</span></button>
-  <div class="hint" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg><span id="hintTxt">SWIPE UP</span></div>
+  <div class="hint" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg><span id="hintTxt">SWIPE UP</span></div>
   <div class="slp-cta hide" id="cta"></div>
 </div>
 <div class="slp-nav" id="pcnav">
-  <button type="button" id="prevBtn" aria-label="前へ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 15l6-6 6 6"></path></svg></button>
-  <button type="button" id="nextBtn" aria-label="次へ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"></path></svg></button>
+  <button type="button" id="prevBtn" aria-label="前へ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 15l6-6 6 6"/></svg></button>
+  <button type="button" id="nextBtn" aria-label="次へ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></button>
 </div>
 <div class="slp-debug" id="debug"></div>
 <div class="slp-error" id="err"></div>
@@ -432,10 +468,19 @@
   function lines(s){ return String(s || "").split(/\r?\n/).map(function(l){ return l.trim(); }).filter(Boolean); }
   function pair(l){ var i = l.search(/[｜|]/); return i < 0 ? [l, ""] : [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }
   var IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
-  function btn(text, url, cls, ctaName){
-    var ext = /^https?:/.test(url);
+  function hexOk(c){ return /^#[0-9a-f]{6}$/i.test(String(c || "").trim()); }
+  function inkFor(c){ var r = parseInt(c.substr(1, 2), 16), g = parseInt(c.substr(3, 2), 16), b = parseInt(c.substr(5, 2), 16); return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.6 ? "#111" : "#fff"; }
+  function btn(text, url, cls, ctaName, look){
+    var ext = /^https?:/.test(url), sty = "";
     if (/\n/.test(String(text || "").trim())) cls = (cls ? cls + " " : "") + "two";
-    return '<a class="btn' + (cls ? " " + cls : "") + '" href="' + esc(url || "#") + '"' + (ext ? ' target="_blank" rel="noopener"' : "") +
+    if (look && !/ghost/.test(cls || "")) {
+      if (look.anim && look.anim !== "none") cls = (cls ? cls + " " : "") + "an-" + look.anim;
+      if (hexOk(look.bg)) {
+        var bg = look.bg.trim(), r = parseInt(bg.substr(1, 2), 16), g = parseInt(bg.substr(3, 2), 16), b = parseInt(bg.substr(5, 2), 16);
+        sty = "background:" + bg + ";color:" + (hexOk(look.fg) ? look.fg : inkFor(bg)) + ";box-shadow:0 8px 24px rgba(" + r + "," + g + "," + b + ",.3);--btn-glow:rgba(" + r + "," + g + "," + b + ",.5);";
+      } else if (hexOk(look.fg)) sty = "color:" + look.fg + ";";
+    }
+    return '<a class="btn' + (cls ? " " + cls : "") + '"' + (sty ? ' style="' + sty + '"' : "") + ' href="' + esc(url || "#") + '"' + (ext ? ' target="_blank" rel="noopener"' : "") +
       ' data-cta="' + esc(ctaName) + '">' + (/instagram\.com/.test(url) && !cls ? IG : "") + fmt(text) + '</a>';
   }
 
@@ -466,6 +511,7 @@
     if (o.color) css += "color:" + o.color + ";";
     return css ? ' style="' + css + '"' : "";
   }
+  function lookOf(s){ return { bg: s.cta_bg, fg: s.cta_fg, anim: s.cta_anim || cfg.cta_anim || "none" }; }
   function slideBody(s, i){
     var h = "";
     if (s.label) h += '<span class="eyebrow"' + ts(s, "label", i) + '>' + fmt(s.label) + '</span>';
@@ -477,7 +523,7 @@
     var t = lines(s.table); if (t.length) h += '<dl class="dates">' + t.map(function(l){ var p = pair(l); return '<div><dt>' + fmt(p[0]) + '</dt><dd>' + fmt(p[1]) + '</dd></div>'; }).join("") + '</dl>';
     var nt = lines(s.notes); if (nt.length) h += '<ul class="notes">' + nt.map(function(l){ return '<li>' + fmt(l) + '</li>'; }).join("") + '</ul>';
     if (s.note) h += '<p class="small"' + ts(s, "note", i) + '>' + fmt(s.note) + '</p>';
-    var b = lines(s.buttons); if (b.length) h += b.map(function(l, k){ var p = pair(l); return btn(p[0], p[1], k ? "ghost" : "", "s" + (i + 1) + "_btn" + (k + 1)); }).join("");
+    var b = lines(s.buttons); if (b.length) h += b.map(function(l, k){ var p = pair(l); return btn(p[0], p[1], k ? "ghost" : "", "s" + (i + 1) + "_btn" + (k + 1), lookOf(s)); }).join("");
     return h;
   }
 
@@ -527,6 +573,15 @@
       if (!bg) { bg = document.createElement("div"); bg.className = "bg"; bg.innerHTML = mediaHTML(md, i, list.length); }
       sec.appendChild(bg);
       sec.insertAdjacentHTML("beforeend", '<div class="shade"></div>' + (md.type === "yt" || md.type === "video" ? '<div class="playov"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i></div>' : '') + '<div class="body">' + slideBody(s, i) + '</div>');
+      if ((s.ov_src || "").trim()) {
+        var ovIn = '<img src="' + esc(s.ov_src.trim()) + '" alt="">', ovL = (s.ov_link || "").trim();
+        sec.insertAdjacentHTML("beforeend", '<div class="ov an-' + esc(s.ov_anim || "up") + (s.ov_float ? " float" : "") + '" style="left:' + nz(s.ov_x, 50) + '%;top:' + nz(s.ov_y, 40) + '%;width:' + nz(s.ov_w, 60) + '%"><div class="ovi">' +
+          (ovL ? '<a href="' + esc(ovL) + '"' + (/^https?:/.test(ovL) ? ' target="_blank" rel="noopener"' : "") + ' data-ov="1">' + ovIn + '</a>' : '<span class="ovw">' + ovIn + '</span>') + '</div></div>');
+        sec.ov = sec.querySelector(".ov"); sec.ovDelay = Math.max(0, nz(s.ov_delay, 0));
+        var oa = sec.ov.querySelector("a[data-ov]");
+        if (oa) oa.addEventListener("click", function(e){ if (EDIT) { e.preventDefault(); return; } track("overlay_click", { slide_index: cur + 1, slide_name: slides[cur].dataset.name, link: ovL }); });
+      }
+      sec.look = lookOf(s);
       sec.ctaText = (s.cta_text || "").trim() || cfg.cta_text; sec.ctaUrl = (s.cta_url || "").trim() || cfg.cta_url;
       sec.ctaOn = !!sec.ctaText && !s.hide_cta && !lines(s.buttons).length;
       sec.classList.toggle("cta-on", sec.ctaOn); sec.classList.toggle("first", i === 0);
@@ -611,6 +666,7 @@
   function ytCmd(f, cmd, args){ if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event: "command", func: cmd, args: args || [] }), "*"); }
   function vsec(v){ v = parseFloat(String(v == null ? "" : v).replace(/[^\d.:]/g, "").replace(/^(\d+):(\d+(?:\.\d+)?)$/, function(_, m, s){ return (+m * 60 + +s) + ""; })); return isNaN(v) || v < 0 ? 0 : v; }
 
+  var ovTimers = [];
   function go(i, how){
     if (!N || i < 0 || i >= N) return;
     if (how !== "init") { if (i === cur) return; track("slide_dwell", { slide_index: cur + 1, slide_name: slides[cur].dataset.name, seconds: Math.round((Date.now() - slideStart) / 100) / 10 }); }
@@ -627,15 +683,24 @@
           bgEl.style.transform = (H ? "translateX(" : "translateY(") + (-dd * pw) + "%) scale(" + (1 + pw * 2.2 / 100) + ")";
         } else bgEl.style.transform = "";
       }
+      if (sl.ov) {
+        var od = Math.max(-1, Math.min(1, k - cur));
+        sl.ov.style.transform = (H ? "translateX(" : "translateY(") + (od * pw * 1.6) + "%)";
+        if (k !== cur) sl.ov.classList.remove("show");
+      }
       if (sl.vid) { if (k === cur) { var p = sl.vid.play(); if (p && p.catch) p.catch(function(){}); } else sl.vid.pause(); }
       if (sl.yt) ytCmd(sl.yt, k === cur ? "playVideo" : "pauseVideo");
     });
+    ovTimers.forEach(clearTimeout); ovTimers = [];
+    var ac = slides[cur];
+    if (ac.ov) { ac.ov.classList.remove("show"); ovTimers.push(setTimeout(function(){ ac.ov.classList.add("show"); }, ac.ovDelay * 1000)); }
     var bars = $("bars").children;
     for (var k = 0; k < N; k++) bars[k].classList.toggle("done", k <= cur);
     $("count").textContent = (cur + 1) + " / " + N;
     $("hint").classList.toggle("hide", cur !== 0);
     var sc = slides[cur];
-    if (sc.ctaOn && $("cta").dataset.k !== sc.ctaText + "|" + sc.ctaUrl) { $("cta").innerHTML = btn(sc.ctaText, sc.ctaUrl, "", "sticky"); $("cta").dataset.k = sc.ctaText + "|" + sc.ctaUrl; }
+    var ck = sc.ctaText + "|" + sc.ctaUrl + "|" + JSON.stringify(sc.look);
+    if (sc.ctaOn && $("cta").dataset.k !== ck) { $("cta").innerHTML = btn(sc.ctaText, sc.ctaUrl, "", "sticky", sc.look); $("cta").dataset.k = ck; }
     $("cta").classList.toggle("hide", !sc.ctaOn);
     if (sc.ctaOn) root.style.setProperty("--cta-h", Math.max(56, $("cta").offsetHeight) + "px");
     root.classList.toggle("cta-first", cur === 0 && slides[cur].ctaOn);
@@ -814,6 +879,7 @@
         '<label class="rg"><span>動きの強さ</span><input type="range" data-k="bg_fx_power" min="4" max="24" value="' + nz(st.bg_fx_power, 12) + '"><output>' + nz(st.bg_fx_power, 12) + '%</output></label>' +
         '<div style="font-size:11px;color:#777;line-height:1.6">画像の推奨サイズ：縦 1080×1920px（9:16）。パララックス・ズームを使う場合は、端が見えないよう 1350×2400px 以上。jpgで1枚500KB以下が目安。</div>' +
         field("cta_url", "固定ボタンのリンク先", "", "input", st.cta_url) +
+        '<label>ボタンの動き<span>全スライド共通（スライドごとに変えることもできます）</span>' + animSel("cta_anim", st.cta_anim || "none", false) + '</label>' +
         field("ga_id", "GA4 測定ID", "G-から始まるID。空なら計測しない", "input", st.ga_id) +
         field("campaign", "キャンペーン名", "英数字。GA4で絞り込むときに使う", "input", st.campaign) +
         '</div></details>';
@@ -830,13 +896,33 @@
           '<div class="adj"><div class="adj-t">このスライドの固定ボタン</div>' +
           '<label class="chk"><input type="checkbox" data-k="hide_cta"' + (s.hide_cta ? " checked" : "") + '>このスライドでは出さない</label>' +
           '<label>ボタンの文字<span>空なら全体の設定と同じ。改行すると2行になります</span><textarea data-k="cta_text" rows="' + (String(s.cta_text || "").split("\n").length + 1) + '" placeholder="' + esc(DATA.settings.cta_text) + '">' + esc(s.cta_text) + '</textarea></label>' +
-          '<label>リンク先<span>空なら全体の設定と同じ</span><input data-k="cta_url" value="' + esc(s.cta_url) + '" placeholder="' + esc(DATA.settings.cta_url) + '"></label></div>' +
+          '<label>リンク先<span>空なら全体の設定と同じ</span><input data-k="cta_url" value="' + esc(s.cta_url) + '" placeholder="' + esc(DATA.settings.cta_url) + '"></label>' +
+          '<div class="cc">ボタンの色<input type="color" data-k="cta_bg" value="' + esc(hexOk(s.cta_bg) ? s.cta_bg : (hexOk(DATA.settings.accent) ? DATA.settings.accent : "#FFD100")) + '">文字の色<input type="color" data-k="cta_fg" value="' + esc(hexOk(s.cta_fg) ? s.cta_fg : "#111111") + '"><button type="button" data-a="ccreset">テーマカラーに戻す</button></div>' +
+          '<label>ボタンの動き' + animSel("cta_anim", s.cta_anim || "", true) + '</label>' +
+          '<div style="font-size:11px;color:#888">このスライドの固定ボタンと、スライド内の黄色いボタンに使われます</div></div>' +
+          ovHTML(s) +
           '<div class="acts"><button type="button" data-a="up">↑ 上へ</button><button type="button" data-a="down">↓ 下へ</button><button type="button" data-a="dup">複製</button><button type="button" class="del" data-a="del">削除</button></div>' +
           '</div></details>';
       });
       h += '<button type="button" class="add" id="edAdd">＋ スライドを追加</button>';
       $("edScroll").innerHTML = h;
       $("edScroll").querySelectorAll("[data-k=media]").forEach(updMediaNote);
+    }
+    function animSel(k, v, allowInherit){
+      var o = (allowInherit ? [["", "全体の設定と同じ"]] : []).concat([["none", "動きなし"], ["pulse", "ゆっくり鼓動"], ["shine", "光が走る"], ["glow", "光の輪が広がる"], ["bounce", "はねる"], ["shake", "ときどき揺れる"]]);
+      return '<select data-k="' + k + '">' + o.map(function(x){ return '<option value="' + x[0] + '"' + (v === x[0] ? " selected" : "") + '>' + x[1] + '</option>'; }).join("") + '</select>';
+    }
+    function ovHTML(s){
+      function rg(k, label, min, max, d){ var v = nz(s[k], d); return '<label class="rg"><span>' + label + '</span><input type="range" data-k="' + k + '" min="' + min + '" max="' + max + '" value="' + v + '"><output>' + v + '%</output></label>'; }
+      var an = s.ov_anim || "up";
+      return '<details class="more"' + ((s.ov_src || "").trim() ? " open" : "") + '><summary>＋ 重ねる画像（○秒後に表示・リンク付き）</summary><div class="fs">' +
+        '<label>画像のURL<span>背景の上に重ねて表示。透過PNGがおすすめ</span><input data-k="ov_src" value="' + esc(s.ov_src || "") + '"></label>' +
+        '<div class="vr">スライドを開いてから<input data-k="ov_delay" value="' + esc(s.ov_delay == null ? "" : s.ov_delay) + '" placeholder="0">秒後に表示</div>' +
+        '<label>リンク先<span>空ならリンクなし</span><input data-k="ov_link" value="' + esc(s.ov_link || "") + '" placeholder="https://"></label>' +
+        '<label>出かた<select data-k="ov_anim">' + [["up", "下から浮かぶ"], ["fade", "ふわっと出る"], ["zoom", "拡大しながら出る"], ["pop", "ポンと出る"], ["side", "横から入る"]].map(function(x){ return '<option value="' + x[0] + '"' + (an === x[0] ? " selected" : "") + '>' + x[1] + '</option>'; }).join("") + '</select></label>' +
+        '<label class="chk"><input type="checkbox" data-k="ov_float"' + (s.ov_float ? " checked" : "") + '>表示後にゆらゆら動かす</label>' +
+        rg("ov_w", "大きさ", 15, 100, 60) + rg("ov_x", "左右の位置", 0, 100, 50) + rg("ov_y", "上下の位置", 0, 100, 40) +
+        '<div style="font-size:11px;color:#888">めくるときは背景より速く動き、奥行きが出ます</div></div></details>';
     }
     function tbHTML(key){
       return '<div class="tb" data-tb="' + key + '"><input type="color" value="#e60012" title="色"><select><option value="">大きさ そのまま</option><option>75%</option><option>125%</option><option>150%</option><option>200%</option></select><button type="button" data-a="wrap">選んだ文字に適用</button><span>文字を選んでから押す</span></div>';
@@ -899,7 +985,7 @@
       }
       if (t.type === "range" && i === -1) { DATA.settings[k] = val; t.nextElementSibling.textContent = val + "%"; markDirty(); go(cur, "init"); return; }
       if (i === -1) DATA.settings[k] = val; else DATA.slides[i][k] = val;
-      if (t.type === "range") { t.nextElementSibling.textContent = val + "%"; applyAdjust(slides[i], DATA.slides[i]); markDirty(); return; }
+      if (t.type === "range") { t.nextElementSibling.textContent = val + "%"; if (/^(pos_x|pos_y|zoom|shade)$/.test(k)) { applyAdjust(slides[i], DATA.slides[i]); markDirty(); return; } }
       if (k === "accent") t.parentNode.querySelectorAll("[data-k=accent]").forEach(function(o){ if (o !== t && /^#[0-9a-f]{6}$/i.test(t.value)) o.value = t.value; });
       if (k === "media") updMediaNote(t);
       if (t.tagName === "TEXTAREA") t.rows = t.value.split("\n").length + 1;
@@ -907,7 +993,12 @@
       markDirty(); rerender();
     });
     scroll.addEventListener("change", function(e){ if (e.target.id === "edFile" && e.target.files[0]) { importFile(e.target.files[0]); e.target.value = ""; } });
-    scroll.addEventListener("change", function(e){ if (e.target.tagName === "SELECT" && e.target.dataset.k) { DATA.settings[e.target.dataset.k] = e.target.value; markDirty(); render(); } });
+    scroll.addEventListener("change", function(e){
+      var t = e.target; if (t.tagName !== "SELECT" || !t.dataset.k) return;
+      var dd = t.closest("details[data-i]"), ii = dd ? +dd.dataset.i : -1;
+      if (ii === -1) DATA.settings[t.dataset.k] = t.value; else DATA.slides[ii][t.dataset.k] = t.value;
+      markDirty(); render();
+    });
     scroll.addEventListener("toggle", function(e){
       var d = e.target; if (!d.matches("details[data-i]") || !d.open) return;
       var i = +d.dataset.i; if (i >= 0) go(i, "edit");
@@ -924,6 +1015,10 @@
         var sel = ta.value.slice(a0, b0).replace(/[{}]/g, "");
         ta.value = ta.value.slice(0, a0) + "{" + col + (zz ? " " + zz : "") + ":" + sel + "}" + ta.value.slice(b0);
         ta.dispatchEvent(new Event("input", { bubbles: true })); return;
+      }
+      if (e.target.dataset.a === "ccreset") {
+        var ci = +e.target.closest("details[data-i]").dataset.i; delete DATA.slides[ci].cta_bg; delete DATA.slides[ci].cta_fg;
+        markDirty(); render(); draw(ci); return;
       }
       if (e.target.dataset.a === "tsreset") {
         var ti = +e.target.closest("details[data-i]").dataset.i, ff = e.target.dataset.f;
@@ -1061,4 +1156,6 @@
     }
   }
 })();
-</script></body></html>
+</script>
+</body>
+</html>
