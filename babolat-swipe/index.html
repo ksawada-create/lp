@@ -297,7 +297,7 @@
     "accent": "#FFD100",
     "cta_text": "詳しく見る",
     "cta_url": "",
-    "ga_id": "G- Babolat",
+    "ga_id": "G-3SHZGT3P9C",
     "campaign": "babolat_swipe"
   },
   "slides": [
@@ -491,6 +491,8 @@
 
   /* ---------- 計測 ---------- */
   var cfg = DATA.settings || {};
+  // 測定IDの書き間違い（G-asics など）は、テニス365 LPの共通IDで計測する
+  if (!/^G-[A-Z0-9]{6,}$/.test(String(cfg.ga_id || "").trim())) cfg.ga_id = "G-3SHZGT3P9C";
   if (cfg.ga_id && !EDIT) {
     var gs = document.createElement("script"); gs.async = true; gs.src = "https://www.googletagmanager.com/gtag/js?id=" + cfg.ga_id; document.head.appendChild(gs);
     window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
@@ -842,7 +844,7 @@
         '<div style="font-size:11px;color:#777;line-height:1.6">画像の推奨サイズ：縦 1080×1920px（9:16）。パララックス・ズームを使う場合は、端が見えないよう 1350×2400px 以上。jpgで1枚500KB以下が目安。</div>' +
         field("cta_url", "固定ボタンのリンク先", "", "input", st.cta_url) +
         '<label>ボタンの動き<span>全スライド共通（スライドごとに変えることもできます）</span>' + animSel("cta_anim", st.cta_anim || "none", false) + '</label>' +
-        field("ga_id", "GA4 測定ID", "G-から始まるID。空なら計測しない", "input", st.ga_id) +
+        field("ga_id", "GA4 測定ID", "通常は G-3SHZGT3P9C のまま。空や間違ったIDのときも自動でこのIDで計測します", "input", st.ga_id) +
         field("campaign", "キャンペーン名", "英数字。GA4で絞り込むときに使う", "input", st.campaign) +
         '</div></details>';
       h += '<div class="sec-title">スライド（' + DATA.slides.length + '枚）</div>';
