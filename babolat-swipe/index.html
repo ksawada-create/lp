@@ -116,6 +116,7 @@
   .snd svg{width:15px;height:15px}
   .snd.show{display:flex}
 
+  .hint span{background:rgba(0,0,0,.5);padding:4px 12px;border-radius:999px;letter-spacing:.08em;font-weight:700}
   .hint{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));z-index:15;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;letter-spacing:.2em;color:rgba(255,255,255,.85);pointer-events:none;transition:opacity .3s}
   .hint svg{width:22px;height:22px;animation:bob 1.4s ease-in-out infinite}
   .hint.hide{opacity:0}
@@ -518,7 +519,7 @@
     var m = q.match(/[?&]dir=(horizontal|vertical)/);
     H = (m && !EDIT ? m[1] : cfg.direction) === "horizontal";
     root.classList.toggle("is-h", H);
-    $("hintTxt").textContent = H ? "SWIPE" : "SWIPE UP";
+    $("hintTxt").textContent = H ? "スワイプ・右をタップで次へ" : "上にスワイプ・右をタップで次へ";
     $("brand").innerHTML = fmt(cfg.brand);
     $("cta").innerHTML = ""; $("cta").dataset.k = "";
 
@@ -691,17 +692,18 @@
     else if (!moved || (Math.abs(dx) < 10 && Math.abs(dy) < 10)) {
       if (e.target.closest("a,button")) return;
       e.preventDefault();
-      if (slides[cur].isVideo) { togglePlay(slides[cur]); return; }   // 動画のスライドはタップで再生・一時停止
-      var r = root.getBoundingClientRect();
-      (t.clientX - r.left) < r.width * 0.3 ? prev("tap") : next("tap");
+      var r = root.getBoundingClientRect(), fx = (t.clientX - r.left) / r.width;
+      // 動画のスライド：左3割で前へ・右3割で次へ・真ん中で再生／一時停止
+      if (slides[cur].isVideo && fx >= 0.3 && fx <= 0.7) { togglePlay(slides[cur]); return; }
+      fx < 0.3 ? prev("tap") : next("tap");
     }
   }, { passive: false });
   root.addEventListener("click", function(e){
     if (e.target.closest("a,button")) return;
     if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
-    if (slides[cur].isVideo) { togglePlay(slides[cur]); return; }
-    var r = root.getBoundingClientRect();
-    (e.clientX - r.left) < r.width * 0.3 ? prev("click") : next("click");
+    var r = root.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width;
+    if (slides[cur].isVideo && fx >= 0.3 && fx <= 0.7) { togglePlay(slides[cur]); return; }
+    fx < 0.3 ? prev("click") : next("click");
   });
   var wAcc = 0, wT = 0;
   (EDIT ? root : window).addEventListener("wheel", function(e){
